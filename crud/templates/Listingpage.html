@@ -1,41 +1,101 @@
+{% extends "base.html" %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>per.in</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
-</head>
-<body>
-<div class="container mt-5 bg-light" style="border:1px solid ; background-color:#1111; border-radius: 10px;">
-    <h1 class="m-4 text-center">User Records <a href="/Add/" class="btn btn-primary">Add User</a></h1>
-    <table class="table table-bordered">
-        <tr class="bg-info text-white text-center ">
-            <td > SR NO.  </td>
-            <td> Name </td>
-            <td> Photo  </td>
-            <td> Email id </td>
-            <td> Password </td>
-            <td> Mobile Number</td>
-            <td>Date of birth</td>
-            <td> Action  </td>
-        </tr>
-        {%for rec in records %}
-        <tr class="text-center">
-            <td>{{forloop.counter}}</td>
-            <td>{{rec.name}}</td>
-            <td><img src="/media/{{rec.photo}}"class="rounded-circle" height="70px" width="70px"></td>
-            <td>{{rec.email}}</td>
-            <td>{{rec.password}}</td>
-            <td>{{rec.mobile_number}}</td>
-            <td>{{rec.date_of_birth}}
-            <td> <a href="/Edit/{{rec.id}}" class="btn btn-success">Edit</a>/
-                <a href="/Delete/{{rec.id}}" class="btn btn-danger">Delete</a>/
-                <a href="/View/{{rec.id}}" class="btn btn-primary">View</a>
-            </td>
-        </tr>
-    {%endfor%}
-    </table>
-</div>
-</body>
-</html>
+{% block title %}Directory{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Your workspace</p>
+        <h1>People directory</h1>
+        <p class="subheading">Keep your contacts organized and easy to find.</p>
+    </div>
+    <a class="button button-primary" href="/Add/">
+        <span class="material-symbols-rounded" aria-hidden="true">person_add</span>
+        Add a person
+    </a>
+</section>
+
+<section class="directory-card" aria-label="People directory">
+    <div class="directory-toolbar">
+        <span class="record-count"><strong>{{ records|length }}</strong> {% if records|length == 1 %}person{% else %}people{% endif %}</span>
+        {% if records %}
+        <label class="search-box">
+            <span class="material-symbols-rounded" aria-hidden="true">search</span>
+            <input id="people-search" type="search" placeholder="Search people" aria-label="Search people" autocomplete="off">
+        </label>
+        {% endif %}
+    </div>
+    {% if records %}
+    <div class="table-wrap">
+        <table class="people-table">
+            <thead>
+                <tr>
+                    <th scope="col">Person</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Mobile</th>
+                    <th scope="col">Date of birth</th>
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+            </thead>
+            <tbody id="people-list">
+                {% for rec in records %}
+                <tr data-person="{{ rec.name|lower }} {{ rec.email|lower }} {{ rec.mobile_number|lower }}">
+                    <td>
+                        <div class="person-cell">
+                            <img class="avatar" src="{{ rec.photo.url }}" alt="" loading="lazy">
+                            <span class="person-name">{{ rec.name }}</span>
+                        </div>
+                    </td>
+                    <td class="email-text">{{ rec.email }}</td>
+                    <td>{{ rec.mobile_number }}</td>
+                    <td>{{ rec.date_of_birth|date:"M j, Y" }}</td>
+                    <td>
+                        <div class="action-links">
+                            <a class="icon-link" href="/View/{{ rec.id }}" aria-label="View {{ rec.name }}" title="View">
+                                <span class="material-symbols-rounded" aria-hidden="true">visibility</span>
+                            </a>
+                            <a class="icon-link" href="/Edit/{{ rec.id }}" aria-label="Edit {{ rec.name }}" title="Edit">
+                                <span class="material-symbols-rounded" aria-hidden="true">edit</span>
+                            </a>
+                            <a class="icon-link danger" href="/Delete/{{ rec.id }}" aria-label="Delete {{ rec.name }}" title="Delete">
+                                <span class="material-symbols-rounded" aria-hidden="true">delete</span>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p id="no-results" class="no-results" hidden>No people match that search. Try another name, email or number.</p>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon"><span class="material-symbols-rounded" aria-hidden="true">group</span></div>
+        <h2>Your directory is ready</h2>
+        <p>Add your first person to get started.</p>
+        <a class="button button-primary" href="/Add/">
+            <span class="material-symbols-rounded" aria-hidden="true">person_add</span>
+            Add a person
+        </a>
+    </div>
+    {% endif %}
+</section>
+{% if records %}
+<script>
+    const searchInput = document.getElementById("people-search");
+    const people = [...document.querySelectorAll("#people-list tr[data-person]")];
+    const noResults = document.getElementById("no-results");
+
+    searchInput.addEventListener("input", () => {
+        const query = searchInput.value.trim().toLocaleLowerCase();
+        let visibleCount = 0;
+        people.forEach((person) => {
+            const matches = person.dataset.person.includes(query);
+            person.hidden = !matches;
+            if (matches) visibleCount += 1;
+        });
+        noResults.hidden = visibleCount > 0;
+    });
+</script>
+{% endif %}
+{% endblock %}

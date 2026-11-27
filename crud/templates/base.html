@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8fafd">
+    <title>{% block title %}People{% endblock %} · People</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'crud/styles.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="People home">
+            <span class="brand-mark" aria-hidden="true">
+                <span class="brand-dot dot-blue"></span><span class="brand-dot dot-red"></span>
+                <span class="brand-dot dot-yellow"></span><span class="brand-dot dot-green"></span>
+            </span>
+            <span>people<span class="brand-period">.</span></span>
+        </a>
+        <nav class="topbar-nav" aria-label="Main navigation">
+            <a class="nav-link {% if request.path == '/' %}is-active{% endif %}" href="/">Directory</a>
+            <a class="button button-primary button-small" href="/Add/">
+                <span class="material-symbols-rounded" aria-hidden="true">add</span>
+                <span>Add person</span>
+            </a>
+        </nav>
+    </header>
+    <main class="page-shell">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">A simple, thoughtful place for your people.</footer>
+</body>
+</html>

@@ -1,20 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Title</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
-</head>
-<body>
-<div class='container mt-5'>
-    <div class="col-sm-6 text-center badge-warning" style="margin-left: 250px; border: 1px; border-radius: 10px ; padding: 10px;">
-        <h1 class="bg-primary">Are you want to delete..?</h1>
-        <form method="post" style="align-items:center;">
-            {%csrf_token%}
-            <button type="submit" class="btn btn-danger"> Confirm </button>
-            <a href="/" class="btn btn-success"> Back</a>
+{% extends "base.html" %}
+
+{% block title %}Delete person{% endblock %}
+
+{% block content %}
+<section class="confirm-layout">
+    <div class="confirm-card">
+        <div class="empty-icon"><span class="material-symbols-rounded" aria-hidden="true">delete</span></div>
+        <p class="eyebrow">Please confirm</p>
+        <h1>Delete this person?</h1>
+        <p>This action can't be undone. Their contact details will be permanently removed from your directory.</p>
+        <form method="post" class="confirm-actions">
+            {% csrf_token %}
+            <a href="/" class="button button-quiet">Keep person</a>
+            <button type="submit" class="button button-danger">
+                <span class="material-symbols-rounded" aria-hidden="true">delete</span>
+                Delete person
+            </button>
         </form>
     </div>
-</div>
-</body>
-</html>
+</section>
+{% endblock %}
