@@ -1,0 +1,18 @@
+# Virtual environment
+.venv/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+
+# Local SQLite database
+db.sqlite3
+
+# User-uploaded media files
+media/
+
+# Environment variables (if you add a .env file later)
+.env
+
+# VS Code workspace settings
+.vscode/
